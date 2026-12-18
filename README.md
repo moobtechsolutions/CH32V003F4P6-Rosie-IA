@@ -11,6 +11,17 @@ Projetos e estudos com o microcontrolador **CH32V003F4P6** (TSSOP20), desenvolvi
 
 O CH32V003F4P6 em TSSOP20 é usado aqui também como substituto do STM8S em placas existentes — a maior parte da pinagem coincide, com atenção ao pino 8 (VCAP no STM8S, PD0 no CH32) e aos pinos 10–12 (PC0/PC1/PC2).
 
+## Ligações do kit
+
+Ligações padrão entre o WCH-LinkE e a placa CH32V003F4P6-EVT-R0, válidas para todos os projetos deste repositório:
+
+![Ligações do kit CH32V003F4P6 com NRST](ligacoes-kit-ch32v003f4p6-nrst.svg)
+
+- Para gravar/depurar: **3V3 → 3V**, **GND → GND**, **SWDIO/TMS → PD1/SWIO**
+- Recomendado: **RST → PD7/NRST** (recuperação se o firmware travar o chip; PD7 fica como NRST, não usar como GPIO)
+- Opcional, só para serial/`printf`: **RX → PD5** e **TX → PD6**
+- Não ligar o USB da placa junto: ela é alimentada pelo WCH-LinkE (3V3)
+
 ## Projetos
 
 | Pasta | Descrição |
@@ -21,4 +32,4 @@ O CH32V003F4P6 em TSSOP20 é usado aqui também como substituto do STM8S em plac
 
 1. Crie um projeto novo no MounRiver Studio para o **CH32V003F4P6**.
 2. Substitua o `User/main.c` pelo `main.c` da pasta do projeto.
-3. Grave com o **WCH-LinkE** em modo RISC-V (WCH-LinkRV), ligado em SWIO (PD1), GND e 3V3.
+3. Grave com o **WCH-LinkE** em modo RISC-V (WCH-LinkRV), ligado conforme o diagrama acima.
