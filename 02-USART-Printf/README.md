@@ -20,4 +20,4 @@ Além das ligações padrão do kit (diagrama na raiz do repositório), ligar os
 
 ## Uso
 
-Crie um projeto para o CH32V003F4P6 no MounRiver Studio e substitua o `User/main.c` pelo `main.c` desta pasta. O `USART_Printf_Init(115200)` do SDK (`debug.h`) configura a USART1 no PD5/PD6 e redireciona o `printf` para ela.
+O código fica em `User/main.c` nesta pasta. Crie (ou copie) o projeto MounRiver para o CH32V003F4P6 dentro desta pasta — só o `README.md` e o `User/main.c` são versionados; o resto do projeto fica no PC. O `USART_Printf_Init(115200)` do SDK (`debug.h`) configura a USART1 no PD5/PD6 e redireciona o `printf` para ela.
