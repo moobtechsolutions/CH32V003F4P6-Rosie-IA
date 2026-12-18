@@ -1,6 +1,6 @@
 # 01 — Blink no PD0
 
-Primeiro teste na placa CH32V003F4P6-EVT-R0: pisca o LED1 a cada 500 ms.
+Primeiro teste na placa CH32V003F4P6-EVT-R0: pisca o LED1 a cada 250 ms.
 
 ## Ligações
 
