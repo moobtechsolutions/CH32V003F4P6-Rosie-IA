@@ -22,8 +22,8 @@ int main(void)
     while (1)
     {
         GPIO_SetBits(GPIOD, GPIO_Pin_0);
-        Delay_Ms(500);
+        Delay_Ms(250);
         GPIO_ResetBits(GPIOD, GPIO_Pin_0);
-        Delay_Ms(500);
+        Delay_Ms(250);
     }
 }
