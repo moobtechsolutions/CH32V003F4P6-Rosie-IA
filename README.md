@@ -27,6 +27,7 @@ Ligações padrão entre o WCH-LinkE e a placa CH32V003F4P6-EVT-R0, válidas par
 | Pasta | Descrição |
 |---|---|
 | `01-Blink-PD0` | Primeiro teste: LED piscando no PD0 a cada 500 ms |
+| `02-USART-Printf` | Mensagens pela serial (printf no PD5, 115200) + blink |
 
 ## Como usar
 
