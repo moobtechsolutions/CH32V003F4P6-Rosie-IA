@@ -25,15 +25,15 @@ O número do pino é o mesmo; muda o nome da porta em alguns casos.
 | Pino | STM8S | Função | CH32V003 |
 |---|---|---|---|
 | 1 | PD4 | SEG_A | PD4 |
-| 2 | PD5 | AD0 (corrente) | PD5, ADC canal 5 |
-| 3 | PD6 | SEG_F | PD6 |
+| 2 | PD5 | — | PD5 |
+| 3 | PD6 | AD0 (corrente) | PD6, ADC canal 6 |
 | 4 | NRST | reset (CN4) | PD7/NRST |
 | 5 | PA1 | UN | PA1 |
 | 6 | PA2 | — | PA2 |
 | 7 | VSS | GND | GND |
 | 8 | VCAP | C47 1 µF | **PD0 — remover o C47 da placa** |
 | 9 | VDD | +5V | VDD |
-| 10 | PA3 | — | PC0 |
+| 10 | PA3 | SEG_F | PC0 |
 | 11 | PB5 | DEZ | **PC1** |
 | 12 | PB4 | CEN | **PC2** |
 | 13 | PC3 | SEG_B | PC3 |

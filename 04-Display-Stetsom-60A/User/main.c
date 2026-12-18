@@ -10,8 +10,9 @@
  *
  * Mapa de pinos (numero do pino igual ao STM8S original):
  *  1  PD4  SEG_A      11 PC1  DEZ (era PB5)
- *  2  PD5  AD0        12 PC2  CEN (era PB4)
- *  3  PD6  SEG_F      13 PC3  SEG_B
+ *  2  PD5  (sem uso)  12 PC2  CEN (era PB4)
+ *  3  PD6  AD0        13 PC3  SEG_B
+ * 10  PC0  SEG_F (era PA3)
  *  4  PD7  NRST       14 PC4  SEG_G
  *  5  PA1  UN         15 PC5  SEG_D
  *  7  GND             16 PC6  SEG_E
@@ -72,7 +73,8 @@ static void GPIO_Config(void)
     GPIO_Init(GPIOA, &g);
     GPIO_SetBits(GPIOA, GPIO_Pin_1);
 
-    g.GPIO_Pin = GPIO_Pin_1 | GPIO_Pin_2 |   /* PC1=DEZ PC2=CEN */
+    g.GPIO_Pin = GPIO_Pin_0 |                /* PC0=F (era PA3) */
+                 GPIO_Pin_1 | GPIO_Pin_2 |   /* PC1=DEZ PC2=CEN */
                  GPIO_Pin_3 | GPIO_Pin_4 |   /* PC3=B   PC4=G   */
                  GPIO_Pin_5 | GPIO_Pin_6 |   /* PC5=D   PC6=E   */
                  GPIO_Pin_7;                 /* PC7=C           */
@@ -80,13 +82,13 @@ static void GPIO_Config(void)
     GPIO_SetBits(GPIOC, g.GPIO_Pin);
 
     g.GPIO_Pin = GPIO_Pin_2 |                /* PD2 = LED */
-                 GPIO_Pin_4 | GPIO_Pin_6;    /* PD4=A PD6=F */
+                 GPIO_Pin_4;                  /* PD4=A */
     GPIO_Init(GPIOD, &g);
     GPIO_SetBits(GPIOD, g.GPIO_Pin);
 
-    /* Entradas analogicas: PD5 = AD0 (corrente), PD3 = AD1 (tensao) */
+    /* Entradas analogicas: PD6 = AD0 (corrente), PD3 = AD1 (tensao) */
     g.GPIO_Mode = GPIO_Mode_AIN;
-    g.GPIO_Pin  = GPIO_Pin_3 | GPIO_Pin_5;
+    g.GPIO_Pin  = GPIO_Pin_3 | GPIO_Pin_6;
     GPIO_Init(GPIOD, &g);
 }
 
@@ -142,7 +144,7 @@ static void MostrarDigito(uint8_t posicao, uint8_t segmentos)
     GPIO_WriteBit(GPIOC, GPIO_Pin_7, (segmentos & 0x04) ? Bit_RESET : Bit_SET); /* C */
     GPIO_WriteBit(GPIOC, GPIO_Pin_5, (segmentos & 0x08) ? Bit_RESET : Bit_SET); /* D */
     GPIO_WriteBit(GPIOC, GPIO_Pin_6, (segmentos & 0x10) ? Bit_RESET : Bit_SET); /* E */
-    GPIO_WriteBit(GPIOD, GPIO_Pin_6, (segmentos & 0x20) ? Bit_RESET : Bit_SET); /* F */
+    GPIO_WriteBit(GPIOC, GPIO_Pin_0, (segmentos & 0x20) ? Bit_RESET : Bit_SET); /* F */
     GPIO_WriteBit(GPIOC, GPIO_Pin_4, (segmentos & 0x40) ? Bit_RESET : Bit_SET); /* G */
 
     /* Liga o digito escolhido (base do BC807 em 0) */
@@ -186,7 +188,7 @@ int main(void)
         /* A cada ~0,5 s (83 ciclos) atualiza as leituras */
         if ((ciclo % 83) == 0) {
             adc_tensao   = ADC_LerMedia(ADC_Channel_4); /* PD3 = AD1 */
-            adc_corrente = ADC_LerMedia(ADC_Channel_5); /* PD5 = AD0 */
+            adc_corrente = ADC_LerMedia(ADC_Channel_6); /* PD6 = AD0 */
 
             if (mostra_corrente) {
                 /* I (decimos de A) = adc x 5 / 0,047 x 10 / 1023 */
