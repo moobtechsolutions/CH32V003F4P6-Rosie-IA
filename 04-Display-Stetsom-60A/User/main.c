@@ -177,6 +177,33 @@ static void MostrarDigito(uint8_t posicao, uint8_t segmentos)
     }
 }
 
+/* Animacao de ligacao: rola "MOOBTECH" uma vez nos 3 digitos.
+ * Letras em 7 segmentos: bits 0..6 = A,B,C,D,E,F,G. */
+static void Animacao_MoobTech(void)
+{
+    static const uint8_t texto[] = {
+        0x00, 0x00, 0x00,             /* espacos */
+        0x35, 0x3F, 0x3F, 0x7C,       /* M O O b */
+        0x78, 0x79, 0x39, 0x76,       /* t E C H */
+        0x00, 0x00, 0x00              /* espacos */
+    };
+    uint8_t posicao;
+    uint16_t ciclo;
+
+    GPIO_ResetBits(GPIOD, GPIO_Pin_2); /* LED TENSAO aceso */
+
+    for (posicao = 0; posicao <= sizeof(texto) - 3; posicao++) {
+        for (ciclo = 0; ciclo < 50; ciclo++) { /* ~300 ms por passo */
+            MostrarDigito(0, texto[posicao]);
+            Delay_Ms(2);
+            MostrarDigito(1, texto[posicao + 1]);
+            Delay_Ms(2);
+            MostrarDigito(2, texto[posicao + 2]);
+            Delay_Ms(2);
+        }
+    }
+}
+
 int main(void)
 {
     uint16_t adc_tensao, adc_corrente;
@@ -190,6 +217,7 @@ int main(void)
 
     GPIO_Config();
     ADC_Config();
+    Animacao_MoobTech(); /* rola MOOBTECH ao ligar, depois operacao normal */
 
 #if MODO_TESTE
     while (1) {
