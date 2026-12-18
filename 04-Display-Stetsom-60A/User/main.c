@@ -32,7 +32,7 @@
 
 /* MODO_TESTE 1 = display fixo em 8.8.8 para conferir todos os
  * segmentos e os LEDs, sem ler o ADC. Voltar para 0 no uso normal. */
-#define MODO_TESTE 1
+#define MODO_TESTE 0
 
 /* Ajustes de calibracao (multiplicar por 1000 = sem ajuste) */
 #define CAL_TENSAO   1000
