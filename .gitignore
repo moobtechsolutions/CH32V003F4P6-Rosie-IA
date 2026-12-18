@@ -1,0 +1,8 @@
+# MounRiver Studio / build
+obj/
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+.metadata/
