@@ -40,6 +40,7 @@ Ligações padrão entre o WCH-LinkE e a placa CH32V003F4P6-EVT-R0, válidas par
 | `02-USART-Printf` | Mensagens pela serial (printf no PD5, 115200) + blink |
 | `03-Dois-LEDs` | LED1 (PD0) e LED2 (PC0) piscando alternados a cada 250 ms |
 | `04-Display-Stetsom-60A` | Display da fonte Stetsom 60A: CH32V003F4P6 no lugar do STM8S, tensao/corrente no display triplo |
+| `05-Display-Texto-MoobTech` | Teste do display da Stetsom 60A rolando o texto MOOBTECH |
 
 ## Como usar
 
