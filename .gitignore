@@ -6,3 +6,10 @@ obj/
 *.map
 *.lst
 .metadata/
+
+# Projetos MounRiver locais: versiona somente README.md e User/main.c
+[0-9][0-9]-*/*
+![0-9][0-9]-*/README.md
+![0-9][0-9]-*/User/
+[0-9][0-9]-*/User/*
+![0-9][0-9]-*/User/main.c
