@@ -134,10 +134,19 @@ static uint16_t ADC_LerMedia(uint8_t canal)
  * Segmento e digito ativos em nivel baixo. */
 static void MostrarDigito(uint8_t posicao, uint8_t segmentos)
 {
-    /* Apaga todos os digitos antes de trocar os segmentos */
-    GPIO_SetBits(GPIOC, GPIO_Pin_1 | GPIO_Pin_2);
-    GPIO_SetBits(GPIOA, GPIO_Pin_1);
-    Delay_Us(200); /* blanking: evita ghosting do ponto decimal */
+    GPIO_InitTypeDef g = {0};
+    g.GPIO_Speed = GPIO_Speed_10MHz;
+
+    /* Digitos inativos em alta impedancia (entrada flutuante), nao em
+     * nivel alto: com a base do BC807 em 5V, a juncao base-coletor
+     * alimenta o anodo comum do digito inativo e acende o ponto
+     * decimal dele por parasitismo (ponto da unidade aceso junto). */
+    g.GPIO_Mode = GPIO_Mode_IN_FLOATING;
+    g.GPIO_Pin  = GPIO_Pin_1 | GPIO_Pin_2;   /* PC1=DEZ PC2=CEN */
+    GPIO_Init(GPIOC, &g);
+    g.GPIO_Pin  = GPIO_Pin_1;                /* PA1=UN */
+    GPIO_Init(GPIOA, &g);
+    Delay_Us(200); /* blanking contra ghosting */
 
     /* Segmentos: bit 1 = aceso = pino em 0 */
     GPIO_WriteBit(GPIOD, GPIO_Pin_4, (segmentos & 0x01) ? Bit_RESET : Bit_SET); /* A */
@@ -148,10 +157,21 @@ static void MostrarDigito(uint8_t posicao, uint8_t segmentos)
     GPIO_WriteBit(GPIOC, GPIO_Pin_0, (segmentos & 0x20) ? Bit_RESET : Bit_SET); /* F */
     GPIO_WriteBit(GPIOC, GPIO_Pin_4, (segmentos & 0x40) ? Bit_RESET : Bit_SET); /* G */
 
-    /* Liga o digito escolhido (base do BC807 em 0) */
-    if (posicao == 0)      GPIO_ResetBits(GPIOC, GPIO_Pin_2); /* CEN */
-    else if (posicao == 1) GPIO_ResetBits(GPIOC, GPIO_Pin_1); /* DEZ */
-    else                   GPIO_ResetBits(GPIOA, GPIO_Pin_1); /* UN  */
+    /* Liga so o digito escolhido: saida push-pull em 0 na base do BC807 */
+    g.GPIO_Mode = GPIO_Mode_Out_PP;
+    if (posicao == 0) {          /* CEN */
+        g.GPIO_Pin = GPIO_Pin_2;
+        GPIO_Init(GPIOC, &g);
+        GPIO_ResetBits(GPIOC, GPIO_Pin_2);
+    } else if (posicao == 1) {   /* DEZ */
+        g.GPIO_Pin = GPIO_Pin_1;
+        GPIO_Init(GPIOC, &g);
+        GPIO_ResetBits(GPIOC, GPIO_Pin_1);
+    } else {                     /* UN */
+        g.GPIO_Pin = GPIO_Pin_1;
+        GPIO_Init(GPIOA, &g);
+        GPIO_ResetBits(GPIOA, GPIO_Pin_1);
+    }
 }
 
 int main(void)
