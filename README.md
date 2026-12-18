@@ -19,6 +19,8 @@ O CH32V003F4P6 em TSSOP20 é usado aqui também como substituto do STM8S em plac
 
 ![Gravador WCH-LinkE](gravador-wch-linke.png)
 
+**Esquemático da placa:** [esquematico-placa-ch32v003f4p6-evt-r0.pdf](esquematico-placa-ch32v003f4p6-evt-r0.pdf) — oficial da WCH (CH32V00xSCH.pdf, do pacote CH32V003EVT). LED1/LED2 são ativos em nível baixo; R4/R5 NC deixam PA1/PA2 dos headers desconectados (cristal de 24 MHz ligado direto no MCU).
+
 ## Ligações do kit
 
 Ligações padrão entre o WCH-LinkE e a placa CH32V003F4P6-EVT-R0, válidas para todos os projetos deste repositório:
