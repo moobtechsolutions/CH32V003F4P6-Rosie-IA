@@ -61,6 +61,3 @@ Pelo conector **CN4** da placa: pino 1 = +5V, pino 2 = SWIO, pino 3 = GND, pino 
 
 Diagrama de ligações do kit de desenvolvimento: [ligacoes-kit-ch32v003f4p6-nrst.svg](../ligacoes-kit-ch32v003f4p6-nrst.svg)
 
-## Ponto decimal (modificação na placa)
-
-Para o ponto acender só no modo tensão e nenhum ponto no modo corrente, o terminal do **R27 do lado do MCU** é levantado da linha DEZ e ligado por jumper ao **pino 2 do MCU (PD5)**. O firmware comanda o ponto pelo PD5: aceso junto com a dezena na tensão, apagado na corrente. Sem esse jumper, o ponto continua ligado ao DEZ como no projeto original.
