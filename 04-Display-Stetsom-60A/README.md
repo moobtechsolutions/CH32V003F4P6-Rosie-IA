@@ -2,6 +2,12 @@
 
 Firmware em C para o **CH32V003F4P6 (TSSOP20)** substituir o **STM8S003F3P6** original do display da fonte **Stetsom 60A**, reproduzindo a função original: display triplo azul multiplexado alternando **tensão** e **corrente**, com LEDs indicadores LD4 (TENSÃO) e LD3 (CORRENTE).
 
+## Esquema unificado
+
+Redesenho juntando os blocos do esquema original (alimentação, voltímetro, amperímetro, MCU, display e LEDs):
+
+![Esquema unificado do display Stetsom 60A](esquema-display-stetsom-60a.png)
+
 ## Hardware original (do esquema da fonte)
 
 - **Alimentação do MCU:** U9 LM78L05, +12V → +5V. O CH32V003 trabalha de 2,7V a 5,5V, roda direto nos +5V.
