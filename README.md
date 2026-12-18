@@ -11,6 +11,14 @@ Projetos e estudos com o microcontrolador **CH32V003F4P6** (TSSOP20), desenvolvi
 
 O CH32V003F4P6 em TSSOP20 é usado aqui também como substituto do STM8S em placas existentes — a maior parte da pinagem coincide, com atenção ao pino 8 (VCAP no STM8S, PD0 no CH32) e aos pinos 10–12 (PC0/PC1/PC2).
 
+**Placa de desenvolvimento CH32V003F4P6-EVT-R0** (LED1 e LED2 no canto superior direito, header P4 logo abaixo):
+
+![Placa CH32V003F4P6-EVT-R0](placa-ch32v003f4p6-evt-r0.jpg)
+
+**Gravador WCH-LinkE** (pinos RX, TX, TDO, TDI e RST nesta face; SWCLK/TCK, SWDIO/TMS, GND, 3V3 e 5V na outra):
+
+![Gravador WCH-LinkE](gravador-wch-linke.png)
+
 ## Ligações do kit
 
 Ligações padrão entre o WCH-LinkE e a placa CH32V003F4P6-EVT-R0, válidas para todos os projetos deste repositório:
