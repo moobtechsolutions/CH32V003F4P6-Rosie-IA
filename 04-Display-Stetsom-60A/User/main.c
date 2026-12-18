@@ -137,6 +137,7 @@ static void MostrarDigito(uint8_t posicao, uint8_t segmentos)
     /* Apaga todos os digitos antes de trocar os segmentos */
     GPIO_SetBits(GPIOC, GPIO_Pin_1 | GPIO_Pin_2);
     GPIO_SetBits(GPIOA, GPIO_Pin_1);
+    Delay_Us(200); /* blanking: evita ghosting do ponto decimal */
 
     /* Segmentos: bit 1 = aceso = pino em 0 */
     GPIO_WriteBit(GPIOD, GPIO_Pin_4, (segmentos & 0x01) ? Bit_RESET : Bit_SET); /* A */
