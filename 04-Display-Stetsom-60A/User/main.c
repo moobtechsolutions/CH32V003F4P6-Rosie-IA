@@ -35,7 +35,7 @@
 #define MODO_TESTE 0
 
 /* Ajustes de calibracao (multiplicar por 1000 = sem ajuste) */
-#define CAL_TENSAO   1000
+#define CAL_TENSAO   973  /* calibrado 2026-12-18: display 14.8, multimetro 14.4 */
 #define CAL_CORRENTE 1000
 
 /* Tempo de cada grandeza no display, em ciclos de multiplexacao.
