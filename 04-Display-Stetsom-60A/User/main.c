@@ -10,7 +10,7 @@
  *
  * Mapa de pinos (numero do pino igual ao STM8S original):
  *  1  PD4  SEG_A      11 PC1  DEZ (era PB5)
- *  2  PD5  (sem uso)  12 PC2  CEN (era PB4)
+ *  2  PD5  PONTO DECIMAL (jumper do R27, desligado do DEZ)
  *  3  PD6  AD0        13 PC3  SEG_B
  * 10  PC0  SEG_F (era PA3)
  *  4  PD7  NRST       14 PC4  SEG_G
@@ -82,7 +82,8 @@ static void GPIO_Config(void)
     GPIO_SetBits(GPIOC, g.GPIO_Pin);
 
     g.GPIO_Pin = GPIO_Pin_2 |                /* PD2 = LED */
-                 GPIO_Pin_4;                  /* PD4=A */
+                 GPIO_Pin_4 |                /* PD4=A */
+                 GPIO_Pin_5;                  /* PD5 = ponto decimal */
     GPIO_Init(GPIOD, &g);
     GPIO_SetBits(GPIOD, g.GPIO_Pin);
 
@@ -130,6 +131,9 @@ static uint16_t ADC_LerMedia(uint8_t canal)
     return (uint16_t)(soma >> 4);
 }
 
+/* 0 = mostrando tensao (ponto aceso), 1 = corrente (sem ponto) */
+static uint8_t mostra_corrente_global = 0;
+
 /* Acende um digito (0=CEN, 1=DEZ, 2=UN) com o padrao de segmentos.
  * Segmento e digito ativos em nivel baixo. */
 static void MostrarDigito(uint8_t posicao, uint8_t segmentos)
@@ -156,6 +160,11 @@ static void MostrarDigito(uint8_t posicao, uint8_t segmentos)
     GPIO_WriteBit(GPIOC, GPIO_Pin_6, (segmentos & 0x10) ? Bit_RESET : Bit_SET); /* E */
     GPIO_WriteBit(GPIOC, GPIO_Pin_0, (segmentos & 0x20) ? Bit_RESET : Bit_SET); /* F */
     GPIO_WriteBit(GPIOC, GPIO_Pin_4, (segmentos & 0x40) ? Bit_RESET : Bit_SET); /* G */
+
+    /* Ponto decimal no PD5 (jumper do R27): so junto com a dezena
+     * e so no modo tensao; na corrente nenhum ponto acende. */
+    GPIO_WriteBit(GPIOD, GPIO_Pin_5,
+                  (posicao == 1 && !mostra_corrente_global) ? Bit_RESET : Bit_SET);
 
     /* Liga so o digito escolhido: saida push-pull em 0 na base do BC807 */
     g.GPIO_Mode = GPIO_Mode_Out_PP;
@@ -220,6 +229,8 @@ int main(void)
             }
             if (valor > 999) valor = 999;
         }
+
+        mostra_corrente_global = mostra_corrente;
 
         /* LED: 0 = LD4 TENSAO, 1 = LD3 CORRENTE */
         GPIO_WriteBit(GPIOD, GPIO_Pin_2, mostra_corrente ? Bit_SET : Bit_RESET);
