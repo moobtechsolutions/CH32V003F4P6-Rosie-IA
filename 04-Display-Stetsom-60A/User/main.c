@@ -29,6 +29,10 @@
 
 #include "debug.h"
 
+/* MODO_TESTE 1 = display fixo em 8.8.8 para conferir todos os
+ * segmentos e os LEDs, sem ler o ADC. Voltar para 0 no uso normal. */
+#define MODO_TESTE 1
+
 /* Ajustes de calibracao (multiplicar por 1000 = sem ajuste) */
 #define CAL_TENSAO   1000
 #define CAL_CORRENTE 1000
@@ -160,6 +164,23 @@ int main(void)
 
     GPIO_Config();
     ADC_Config();
+
+#if MODO_TESTE
+    while (1) {
+        /* LED alterna a cada ~3 s: 0 = TENSAO, 1 = CORRENTE */
+        GPIO_WriteBit(GPIOD, GPIO_Pin_2,
+                      ((ciclo / CICLOS_POR_GRANDEZA) % 2) ? Bit_SET : Bit_RESET);
+
+        MostrarDigito(0, digitos[8]);
+        Delay_Ms(2);
+        MostrarDigito(1, digitos[8]);
+        Delay_Ms(2);
+        MostrarDigito(2, digitos[8]);
+        Delay_Ms(2);
+
+        ciclo++;
+    }
+#endif
 
     while (1) {
         /* A cada ~0,5 s (83 ciclos) atualiza as leituras */
