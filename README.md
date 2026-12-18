@@ -31,6 +31,8 @@ Ligações padrão entre o WCH-LinkE e a placa CH32V003F4P6-EVT-R0, válidas par
 
 ## Como usar
 
-1. Crie um projeto novo no MounRiver Studio para o **CH32V003F4P6**.
-2. Substitua o `User/main.c` pelo `main.c` da pasta do projeto.
+Cada pasta numerada guarda só o `README.md` do projeto e o código em `User/main.c` — o restante do projeto MounRiver (SDK, startup, linker) fica no PC de quem desenvolve e é ignorado pelo `.gitignore`.
+
+1. Clone este repositório.
+2. Crie um projeto no MounRiver Studio para o **CH32V003F4P6** dentro da pasta do projeto (ou copie um projeto existente para lá), mantendo o `User/main.c` versionado.
 3. Grave com o **WCH-LinkE** em modo RISC-V (WCH-LinkRV), ligado conforme o diagrama acima.
