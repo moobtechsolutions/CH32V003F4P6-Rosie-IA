@@ -1,6 +1,9 @@
 /*
  * 04-Display-Stetsom-60A - CH32V003F4P6 (TSSOP20) no lugar do STM8S003F3P6
  * MoobTech Solutions
+ * VERSAO 1.0.0 (basica, 2026-12-18): animacao MOOBTECH ao ligar,
+ * voltimetro calibrado (CAL_TENSAO 1012), amperimetro utilizavel
+ * com oscilacao a ajustar, ponto decimal original ligado ao DEZ.
  *
  * Reproduz a funcao original do display da fonte Stetsom 60A:
  *  - Display triplo azul de anodo comum, multiplexado (CEN/DEZ/UN),
@@ -29,6 +32,8 @@
  */
 
 #include "debug.h"
+
+#define VERSAO "1.0.0"
 
 /* MODO_TESTE 1 = display fixo em 8.8.8 para conferir todos os
  * segmentos e os LEDs, sem ler o ADC. Voltar para 0 no uso normal. */

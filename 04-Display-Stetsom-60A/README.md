@@ -1,5 +1,7 @@
 # 04-Display-Stetsom-60A
 
+**Versão 1.0.0 (básica)** — 2026-12-18. Animação MOOBTECH ao ligar, voltímetro calibrado em 14.4 (CAL_TENSAO 1012), amperímetro utilizável com oscilação a ajustar depois, ponto decimal original ligado ao DEZ (ponto da unidade aceso junto, em investigação).
+
 **Versão final para gravar** — ao ligar, rola o texto **MOOBTECH** uma vez no display (animação de ligação) e depois entra na operação normal alternando tensão e corrente. — mapa de pinos corrigido (SEG_F no PC0/pino 10, AD0 no PD6/pino 3 canal 6, AD1 no PD3/pino 20 canal 4), `MODO_TESTE 0`, leitura normal alternando tensão e corrente a cada 3 s. Para conferir os segmentos, mudar `MODO_TESTE` para 1 mostra 8.8.8 fixo.
 
 Firmware em C para o **CH32V003F4P6 (TSSOP20)** substituir o **STM8S003F3P6** original do display da fonte **Stetsom 60A**, reproduzindo a função original: display triplo azul multiplexado alternando **tensão** e **corrente**, com LEDs indicadores LD4 (TENSÃO) e LD3 (CORRENTE).
